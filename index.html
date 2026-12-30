@@ -4,101 +4,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA AI - Intelligent Workspace</title>
+<title>NOVA AI - Your Intelligent Workspace</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090914;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid #29243b;
-}
-.logo{font-size:25px;font-weight:bold;color:#b69aff}
-.tag{color:#aaa;font-size:12px}
-main{max-width:750px;margin:55px auto;padding:20px}
-h1{font-size:36px;margin-bottom:10px}
-p{color:#aaa}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
-.tool{
- padding:22px;background:#171529;border:1px solid #383052;
- border-radius:14px;color:white;text-align:left;font-size:16px;
- cursor:pointer;
-}
-.tool:hover,.tool.active{border-color:#a88aff;background:#292044}
-textarea{
- width:100%;height:125px;margin-top:25px;padding:16px;
- background:#171529;color:white;border:1px solid #55447c;
- border-radius:12px;font-size:16px;resize:vertical;
-}
-.send{
- width:100%;padding:15px;margin-top:12px;border:0;
- border-radius:10px;background:#8056dc;color:white;
- font-size:16px;font-weight:bold;cursor:pointer;
-}
-#answer{
- margin-top:20px;padding:18px;background:#171529;
- border:1px solid #383052;border-radius:12px;
- white-space:pre-wrap;line-height:1.6;min-height:65px;
-}
-footer{text-align:center;color:#777;padding:30px}
-@media(max-width:480px){
- main{margin:25px auto}
- h1{font-size:29px}
- .tool{padding:16px;font-size:14px}
-}
+body{margin:0;background:#090914;color:#f5f3ff;font-family:Arial,sans-serif}
+header{height:65px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29243d;background:#100d1d}
+.logo{font-size:24px;font-weight:bold;color:#b58aff}
+.logo span{color:white}
+.status{font-size:11px;color:#b9a5dc;border:1px solid #49356c;padding:6px 10px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:25px 16px 120px}
+h1{font-size:32px;margin:22px 0 8px}
+.sub{color:#a7a0b8;font-size:14px;line-height:1.5}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}
+.tool{background:#151226;color:#e8ddff;border:1px solid #33264e;border-radius:13px;padding:14px;text-align:left;font-size:14px;cursor:pointer}
+.tool.active{border-color:#a56cff;background:#281747}
+.chat{min-height:220px;background:#100e1b;border:1px solid #302642;border-radius:16px;padding:15px;margin-top:15px}
+.message{padding:13px;margin:10px 0;border-radius:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.user{background:#33204f;margin-left:25px}
+.bot{background:#1b1928;margin-right:15px}
+.botname{font-size:12px;color:#bb94ff;font-weight:bold;margin-bottom:7px}
+.copy{background:transparent;color:#c8aaff;border:1px solid #57416f;padding:6px 10px;border-radius:7px;margin-top:8px;cursor:pointer}
+.composer{display:flex;gap:8px;margin-top:13px}
+textarea{flex:1;min-width:0;resize:vertical;min-height:55px;max-height:150px;background:#171426;color:white;border:1px solid #49365e;border-radius:12px;padding:14px;font-size:14px}
+.send{background:#9254e8;color:white;border:0;border-radius:12px;padding:0 17px;font-weight:bold;cursor:pointer}
+.actions{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:#9992aa;font-size:12px}
+.smallbtn{background:#211a32;color:#d8c7f5;border:1px solid #46345e;border-radius:8px;padding:8px 12px;cursor:pointer}
+footer{text-align:center;color:#777087;font-size:12px;margin-top:30px}
+@media(min-width:600px){.tools{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">✦ NOVA AI</div>
- <div class="tag">YOUR INTELLIGENT WORKSPACE</div>
+<div class="logo">NOVA <span>AI</span></div>
+<div class="status">DEMO MODE</div>
 </header>
 <main>
- <h1>What can I help you with?</h1>
- <p>Explore your ideas with NOVA AI.</p>
+<h1>Your AI Workspace</h1>
+<div class="sub">One workspace for ideas, learning, writing and creativity.</div>
 
- <div class="tools">
-  <button class="tool active" onclick="choose('AI Chat',this)">💬 AI Chat</button>
-  <button class="tool" onclick="choose('Text Writer',this)">✍️ Text Writer</button>
-  <button class="tool" onclick="choose('Study Helper',this)">📚 Study Helper</button>
-  <button class="tool" onclick="choose('Idea Generator',this)">💡 Idea Generator</button>
- </div>
+<div class="tools">
+<button class="tool active" onclick="setTool('AI Chat',this)">💬 AI Chat</button>
+<button class="tool" onclick="setTool('Study Helper',this)">📚 Study Helper</button>
+<button class="tool" onclick="setTool('Text Writer',this)">✍️ Text Writer</button>
+<button class="tool" onclick="setTool('Idea Generator',this)">💡 Idea Generator</button>
+</div>
 
- <textarea id="question" placeholder="Type your question here..."></textarea>
- <button class="send" onclick="ask()">Generate Response →</button>
- <div id="answer">Your response will appear here.</div>
+<div class="actions">
+<span id="mode">Current tool: AI Chat</span>
+<button class="smallbtn" onclick="newChat()">＋ New Chat</button>
+</div>
+
+<section class="chat" id="chat">
+<div class="message bot">
+<div class="botname">NOVA AI</div>
+Hello! Welcome to NOVA AI. What would you like to explore today?
+</div>
+</section>
+
+<div class="composer">
+<textarea id="prompt" placeholder="Message NOVA AI..." rows="2"></textarea>
+<button class="send" onclick="sendMessage()">Send ➤</button>
+</div>
+<div class="actions">
+<span>Press Enter to send</span>
+<button class="smallbtn" onclick="clearChat()">Clear chat</button>
+</div>
+<footer>NOVA AI · Your ideas, one workspace.</footer>
 </main>
-<footer>© 2026 NOVA AI. Built for everyone.</footer>
 
 <script>
-let mode="AI Chat";
+let currentTool="AI Chat";
+const chat=document.getElementById("chat");
 
-function choose(name,button){
- mode=name;
- document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+function setTool(name,button){
+currentTool=name;
+document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+document.getElementById("mode").textContent="Current tool: "+name;
 }
 
-function ask(){
- const q=document.getElementById("question").value.trim();
- const out=document.getElementById("answer");
-
- if(!q){
-  out.textContent="Please enter your question first.";
-  return;
- }
-
- const messages={
-  "AI Chat":"Your question: "+q+"\n\nNOVA AI demo received your message. Real AI connection is coming soon!",
-  "Text Writer":"Writing request: "+q+"\n\nNOVA AI writing demo is ready for its AI connection.",
-  "Study Helper":"Study topic: "+q+"\n\nNOVA AI study demo is ready for its AI connection.",
-  "Idea Generator":"Your idea request: "+q+"\n\nNOVA AI idea demo is ready for its AI connection."
- };
-
- out.textContent=messages[mode];
+function addMessage(type,text){
+const div=document.createElement("div");
+div.className="message "+type;
+if(type==="bot"){
+const label=document.createElement("div");
+label.className="botname";
+label.textContent="NOVA AI";
+div.appendChild(label);
 }
+const content=document.createElement("div");
+content.textContent=text;
+div.appendChild(content);
+if(type==="bot"){
+const copy=document.createElement("button");
+copy.className="copy";
+copy.textContent="Copy response";
+copy.onclick=()=>navigator.clipboard.writeText(text).then(()=>copy.textContent="Copied!");
+div.appendChild(copy);
+}
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+const input=document.getElementById("prompt");
+const question=input.value.trim();
+if(!question)return;
+addMessage("user",question);
+input.value="";
+let answer="Thanks for your message! This is the NOVA AI demo. The real AI connection is not active yet. Your selected tool is "+currentTool+".";
+if(currentTool==="Study Helper")answer="Let's learn step by step! You asked: "+question+"\n\nThis is a demo response. Real AI study help will be connected in a future update.";
+if(currentTool==="Text Writer")answer="Writing workspace received your request: "+question+"\n\nThis is a demo response. Real writing assistance will be added later.";
+if(currentTool==="Idea Generator")answer="Idea request received: "+question+"\n\nThis is a demo response. Real idea generation will be added later.";
+addMessage("bot",answer);
+}
+
+function newChat(){
+chat.innerHTML='<div class="message bot"><div class="botname">NOVA AI</div>New chat started. What would you like to explore?</div>';
+document.getElementById("prompt").value="";
+}
+
+function clearChat(){newChat();}
+
+document.getElementById("prompt").addEventListener("keydown",function(e){
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
 </script>
 </body>
 </html>
